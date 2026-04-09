@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium CV - Nazrul Islam</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
+
+        :root {
+            --navy: #111827;
+            --gold: #b38e44;
+            --white: #ffffff;
+            --light-bg: #f3f4f6;
+        }
+
+        body { font-family: 'Hind Siliguri', sans-serif; background: #d1d5db; margin: 0; padding: 40px 0; }
+        
+        /* Input Form Area */
+        .editor-panel { max-width: 800px; margin: 0 auto 40px; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full { grid-column: span 2; }
+        label { display: block; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
+        input, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 15px; }
+        
+        .action-btns { text-align: center; margin-top: 25px; }
+        .btn { padding: 15px 35px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.3s; }
+        .btn-preview { background: var(--navy); color: white; margin-right: 10px; }
+        .btn-download { background: #059669; color: white; display: none; }
+
+        /* --- CV DESIGN START (A4) --- */
+        #cv-canvas {
+            width: 794px;
+            height: 1123px;
+            background: white;
+            margin: 0 auto;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+        }
+
+        /* Left Sidebar */
+        .sidebar { width: 280px; background: var(--navy); color: white; padding: 60px 30px; box-sizing: border-box; display: flex; flex-direction: column; flex-shrink: 0; }
+        
+        .profile-container { width: 200px; height: 200px; border: 5px solid var(--gold); border-radius: 50%; margin: 0 auto 50px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #222; }
+        .profile-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        .side-title { color: var(--gold); font-size: 20px; font-weight: 800; border-bottom: 2px solid var(--gold); padding-bottom: 5px; margin-top: 30px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .info-item { margin-bottom: 18px; font-size: 14px; line-height: 1.6; display: flex; align-items: flex-start; gap: 10px; }
+        
+        .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-tag { border: 1px solid #4b5563; padding: 5px 12px; border-radius: 4px; font-size: 13px; background: rgba(255,255,255,0.05); }
+
+        .lang-sec { margin-top: 40px; }
+        .bottom-tag { margin-top: auto; font-size: 12px; opacity: 0.8; font-style: italic; }
+
+        /* Right Content Body */
+        .main-content { flex: 1; padding: 80px 50px; box-sizing: border-box; display: flex; flex-direction: column; background: white; }
+        .corner-design { position: absolute; top: 0; right: 0; width: 120px; height: 120px; background: var(--gold); clip-path: polygon(100% 0, 0 0, 100% 100%); }
+
+        .header-area { margin-bottom: 40px; }
+        .name-h1 { font-family: 'Hind Siliguri'; font-size: 52px; font-weight: 800; color: var(--gold); margin: 0; line-height: 1; }
+        .sub-title { font-size: 22px; color: var(--gold); font-weight: 600; margin-top: 10px; line-height: 1.4; }
+
+        .section { margin-bottom: 40px; }
+        .sec-head { background: var(--navy); color: white; display: inline-block; padding: 8px 25px; font-weight: 800; border-radius: 4px; margin-bottom: 20px; font-size: 17px; }
+        .sec-body { font-size: 16px; line-height: 1.8; color: #1f2937; white-space: pre-line; text-align: justify; }
+
+        .project-item { margin-bottom: 15px; padding-left: 20px; position: relative; }
+        .project-item::before { content: "•"; position: absolute; left: 0; color: var(--navy); font-weight: bold; }
+
+        .signature-box { margin-top: auto; text-align: right; }
+        .sig-line { border-top: 3px solid var(--navy); display: inline-block; width: 200px; margin-top: 10px; padding-top: 5px; font-weight: 800; text-transform: uppercase; font-size: 14px; }
+
+        /* Footer Info Box */
+        .footer-box { border: 2px solid var(--gold); border-radius: 10px; padding: 15px; margin-top: 30px; text-align: center; background: #fffdf9; }
+        .footer-box p { margin: 3px 0; font-size: 13px; font-weight: 600; }
+        .price-tag { background: var(--gold); color: white; padding: 5px 20px; border-radius: 5px; display: inline-block; margin-top: 10px; font-weight: 800; }
+    </style>
+</head>
+<body>
+
+<div class="editor-panel">
+    <h2 style="text-align:center; color: var(--navy);">📝 CV তথ্য আপডেট করুন</h2>
+    <div class="input-group">
+        <div><label>ছবি আপলোড করুন</label><input type="file" id="picInp"></div>
+        <div><label>পূর্ণ নাম</label><input type="text" id="nameInp" value="নজরুল ইসলাম"></div>
+        <div class="full"><label>পদবীসমূহ (কমা দিয়ে লিখুন)</label><input type="text" id="subInp" value="ইউটিউবার, গ্রাফিক্স ডিজাইনার, কনটেন্ট ক্রিয়েটর, উদ্যোক্তা"></div>
+        <div><label>ফোন নম্বর</label><input type="text" id="phInp" value="01727003670"></div>
+        <div><label>ইমেইল</label><input type="text" id="emInp" value="nazrulislam887441234@gmail.com"></div>
+        <div><label>জন্ম তারিখ (টাইপ করুন)</label><input type="text" id="dobInp" placeholder="01-01-2000"></div>
+        <div><label>ঠিকানা</label><input type="text" id="addrInp" value="ছাতক, সুনামগঞ্জ, সিলেট"></div>
+        <div class="full"><label>দক্ষতা (কমা দিয়ে লিখুন)</label><input type="text" id="skillInp" value="Graphics Design, YouTube, Video Editing, UI/UX Design, PC Hardware, SEO"></div>
+        <div class="full"><label>শিক্ষাগত যোগ্যতা</label><textarea id="eduInp" rows="3">অষ্টম শ্রেণী অধ্যয়নরত, সিটি আদর্শ একাডেমি।
+রোল নম্বর: ০২, শাখা: ক। (সকল বিষয়ে ভালো ফলাফল অর্জনকারী)</textarea></div>
+        <div class="full"><label>অভিজ্ঞতা</label><textarea id="expInp" rows="3">আমি একজন দক্ষ গ্রাফিক্স ডিজাইনার। গত ২ বছর ধরে সফলতার সাথে ইউটিউব কনটেন্ট ক্রিয়েশন এবং সোশ্যাল মিডিয়া ব্র্যান্ডিং নিয়ে কাজ করছি।</textarea></div>
+        <div class="full"><label>প্রজেক্ট (প্রতিটি লাইন আলাদা লিখুন)</label><textarea id="projInp" rows="3">YouTube Channel Branding: Design and branding for 3 prominent channels.
+Social Media Marketing Campaign for Local Brand.</textarea></div>
+    </div>
+    <div class="action-btns">
+        <button class="btn btn-preview" onclick="updateCV()">প্রিভিউ দেখুন</button>
+        <button id="dlBtn" class="btn btn-download" onclick="downloadCV()">HD ডাউনলোড করুন</button>
+    </div>
+</div>
+
+<div id="cv-canvas">
+    <div class="sidebar">
+        <div class="profile-container"><img id="res-pic" src=""></div>
+        
+        <div class="side-title">Contact Info</div>
+        <div class="info-item">📞 <span id="res-ph"></span></div>
+        <div class="info-item">✉️ <span id="res-em"></span></div>
+        <div class="info-item">🎂 Date of Birth: <span id="res-dob"></span></div>
+        <div class="info-item">📍 <span id="res-addr"></span></div>
+        <div class="info-item">🇧🇩 Bangladesh</div>
+
+        <div class="side-title">Key Skills</div>
+        <div id="res-skills" class="skill-list"></div>
+
+        <div class="lang-sec">
+            <div class="side-title">Languages</div>
+            <div class="info-item">বাংলা (Native)</div>
+            <div class="info-item">English (Professional)</div>
+        </div>
+
+        <div class="bottom-tag">Professional Identity Document</div>
+    </div>
+
+    <div class="main-content">
+        <div class="corner-design"></div>
+        
+        <div class="header-area">
+            <h1 class="name-h1" id="res-name"></h1>
+            <div class="sub-title" id="res-sub"></div>
+        </div>
+
+        <div class="section">
+            <div class="sec-head">EDUCATION</div>
+            <div class="sec-body" id="res-edu"></div>
+        </div>
+
+        <div class="section">
+            <div class="sec-head">EXPERIENCE</div>
+            <div class="sec-body" id="res-exp"></div>
+        </div>
+
+        <div class="section">
+            <div class="sec-head">PROJECTS</div>
+            <div class="sec-body" id="res-proj"></div>
+        </div>
+
+        <div class="signature-box">
+            <div class="sig-line">SIGNATURE</div>
+        </div>
+
+        <div class="footer-box">
+            <p>Developed & Designed by <strong>Nazrul Islam</strong> | 🚀 Entrepreneur & Digital Creator</p>
+            <p>Official Hotline: 09658085019 | 01727003670</p>
+            <p>Email: nazrulislam887441234@gmail.com</p>
+            <div class="price-tag">The offer price is only 150 TK অফার মূল্য ১৫০ টাকায় প্রিমিয়াম সিভি </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateCV() {
+        // Basic Info
+        document.getElementById('res-name').innerText = document.getElementById('nameInp').value;
+        document.getElementById('res-sub').innerText = document.getElementById('subInp').value;
+        document.getElementById('res-ph').innerText = document.getElementById('phInp').value;
+        document.getElementById('res-em').innerText = document.getElementById('emInp').value;
+        document.getElementById('res-dob').innerText = document.getElementById('dobInp').value || "01-01-2000";
+        document.getElementById('res-addr').innerText = document.getElementById('addrInp').value;
+
+        // Content Sections
+        document.getElementById('res-edu').innerText = document.getElementById('eduInp').value;
+        document.getElementById('res-exp').innerText = document.getElementById('expInp').value;
+
+        // Projects with Bullets
+        const projects = document.getElementById('projInp').value.split('\n');
+        let projHtml = "";
+        projects.forEach(p => {
+            if(p.trim()) projHtml += `<div class="project-item">${p.trim()}</div>`;
+        });
+        document.getElementById('res-proj').innerHTML = projHtml;
+
+        // Skills Tags
+        const skills = document.getElementById('skillInp').value.split(',');
+        let skillHtml = "";
+        skills.forEach(s => {
+            if(s.trim()) skillHtml += `<span class="skill-tag">${s.trim()}</span>`;
+        });
+        document.getElementById('res-skills').innerHTML = skillHtml;
+
+        // Image Handle
+        const file = document.getElementById('picInp').files[0];
+        if(file) {
+            const reader = new FileReader();
+            reader.onload = e => document.getElementById('res-pic').src = e.target.result;
+            reader.readAsDataURL(file);
+        }
+
+        document.getElementById('dlBtn').style.display = 'inline-block';
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    async function downloadCV() {
+        const cv = document.getElementById('cv-canvas');
+        const canvas = await html2canvas(cv, { scale: 3, useCORS: true });
+        const link = document.createElement('a');
+        link.download = 'Nazrul_Islam_Premium_CV.png';
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+    }
+</script>
+
+</body>
+</html
